@@ -5,28 +5,27 @@ import { encryptData, decryptData } from "../../shared/utils/encryption.util";
 
 export async function sendWelcomeForm(encryptedName: string) {
     try {
-        // Desencriptamos el nombre
+        // Desencriptar
         const name = decryptData(encryptedName);
         console.log('Decrypted name:', name);
 
-        // Nos conectamos a la BD y usamos la colección "folio"
+        // Conexión a BD
         const database = await connect();
         const dbRef = database.collection("folio");
 
-        // Buscamos y actualizamos el folio atómicamente
+        // Buscar y actualizar
         const folioDoc: any = await dbRef.findOneAndUpdate(
             { _id: "welcome_form" },
             { $inc: { seq: 1 } },
             { returnDocument: 'after', upsert: true }
         );
 
-        // Dependiendo de la versión del driver de MongoDB, el documento viene en .value o directamente
         const seq = folioDoc?.value?.seq || folioDoc?.seq || 1;
 
-        // Rellenamos a 4 dígitos (ej: 0001)
+        // Rellenamos a 4 dígitos
         const folioStr = seq.toString().padStart(4, '0');
 
-        // Encriptamos el folio
+        // Encriptar
         const encryptedFolio = encryptData(folioStr);
 
         return { folio: encryptedFolio };
