@@ -14,7 +14,7 @@ async function connect() {
   try {
     if (!connection) {
       await client.connect();
-      connection = client.db("tulipania-staging");
+      connection = client.db("satoritech");
       return connection;
 
     }
@@ -25,21 +25,6 @@ async function connect() {
   }
 }
 
-
-async function invoiceConnect() {
-  try {
-    if (!connection) {
-      await client.connect();
-      connection = client.db("sw-invoice");
-      return connection;
-
-    }
-
-    return connection;
-  } catch (error) {
-    throw error;
-  }
-}
 
 async function createSession() {
   try {
@@ -55,4 +40,4 @@ function getMongoId(documentId: string) {
   } catch (error) { }
 }
 
-export { connect, getMongoId, invoiceConnect, createSession };
+export { connect, getMongoId, createSession };
